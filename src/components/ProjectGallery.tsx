@@ -30,9 +30,7 @@ function ProjectCard({ project }: { project: ProjectEntry }) {
       className="project-card"
       id={project.slug}
       onClick={() =>
-        navigate(
-          `${project.navCategory === 'in-progress' ? '/in-progress' : '/work'}/${project.slug}${workLinkSearchFromParams(searchParams)}`,
-        )
+        navigate(`/work/${project.slug}${workLinkSearchFromParams(searchParams)}`)
       }
     >
       {richTech ? (

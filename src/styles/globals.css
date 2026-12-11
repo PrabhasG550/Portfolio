@@ -87,6 +87,7 @@
 
 html {
   background: var(--bg);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -316,15 +317,7 @@ p {
   box-shadow: none;
 }
 
-.desktop-navigation .section-links__wiki-inline {
-  flex-shrink: 0;
-}
-
 .section-links__info-inline {
-  display: flex;
-}
-
-.section-links__wiki-inline {
   display: flex;
 }
 
@@ -426,17 +419,6 @@ p {
   line-height: 1.2;
 }
 
-.section-link--wiki {
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 36px;
-  font-weight: 300;
-  line-height: 1.2;
-}
-
-.section-link--wiki.is-active {
-  font-weight: 500;
-}
-
 .section-tree {
   display: flex;
   flex-direction: column;
@@ -486,6 +468,12 @@ p {
   margin-top: 10px;
   margin-bottom: 4px;
   flex-shrink: 0;
+}
+
+.work-filter-row--gallery {
+  padding: 18px 30px 0;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .work-filter-row__icon {
@@ -750,10 +738,8 @@ p {
 }
 
 body.menu-open .mobile-topbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 40;
 }
 
@@ -769,19 +755,36 @@ body.menu-open .mobile-topbar {
   font-size: 10px;
 }
 
-.menu-toggle {
+.menu-toggle,
+.menu-toggle-motion {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: 40px;
   height: 40px;
   cursor: pointer;
+  transform-origin: 50% 50%;
 }
 
 .menu-toggle__icon {
-  display: inline-block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
   font-size: 54px;
-  line-height: 0.7;
+  line-height: 1;
   font-weight: 300;
+  transform-origin: 50% 50%;
+  translate: -50% -50%;
+}
+
+.menu-toggle__glyph {
+  display: block;
+  line-height: 1;
+  translate: 0.5px -1px;
 }
 
 .mobile-menu-overlay {
@@ -800,7 +803,7 @@ body.menu-open .mobile-topbar {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: 80px 30px 36px;
+  padding: calc(var(--menu-header-bottom, 80px) + 16px) 30px 36px;
   box-sizing: border-box;
   overflow: visible;
 }
@@ -870,9 +873,7 @@ body.menu-open .mobile-topbar {
   box-shadow: none;
 }
 
-.navigation-menu .section-links__wiki-inline,
 .navigation-menu .section-links__info-inline,
-.mobile-menu-overlay .section-links__wiki-inline,
 .mobile-menu-overlay .section-links__info-inline {
   flex-shrink: 0;
 }
@@ -1190,277 +1191,6 @@ body.menu-open .mobile-topbar {
 .information-contact-form__submit:hover {
   background: #111;
   color: #fff;
-}
-
-.wiki-page,
-.log-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
-  padding: 18px 30px 64px;
-  background: #ffffff;
-  color: #090909;
-  font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-}
-
-.log-page {
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.log-page code {
-  font-family: 'ABCSemiMono', ui-monospace, Consolas, monospace;
-}
-
-.wiki-page--tablet,
-.wiki-page--mobile,
-.log-page--tablet,
-.log-page--mobile {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.wiki-page__article {
-  min-width: 0;
-}
-
-.wiki-page__header {
-  margin-bottom: 12px;
-}
-
-.wiki-page__crumb {
-  margin-bottom: 4px;
-  color: #090909;
-  font-size: 12px;
-}
-
-.wiki-page__title {
-  margin: 0;
-  color: #000;
-  font-size: clamp(34px, 4vw, 46px);
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-weight: 500;
-  line-height: 1.08;
-}
-
-.wiki-page__toc {
-  width: fit-content;
-  max-width: 100%;
-  margin: 18px 0 24px;
-  padding: 10px 12px;
-  border: 1px solid #a2a9b1;
-  background: #f8f9fa;
-}
-
-.wiki-page__toc-title {
-  margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.wiki-page__toc ol {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.wiki-page__toc li {
-  margin: 4px 0;
-  font-size: 13px;
-}
-
-.wiki-page__toc a {
-  color: #ba0000;
-}
-
-.wiki-page__section {
-  margin-bottom: 30px;
-}
-
-.wiki-page__section h2 {
-  margin: 0 0 10px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #a2a9b1;
-  color: #000;
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 35px;
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.wiki-page__section p {
-  margin: 0 0 12px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  line-height: 1.62;
-}
-
-.wiki-infobox {
-  align-self: start;
-  border: 1px solid #a2a9b1;
-  background: #f8f9fa;
-}
-
-.wiki-infobox__title {
-  margin: 0;
-  padding: 8px 10px;
-  border-bottom: 1px solid #a2a9b1;
-  text-align: center;
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 22px;
-  font-weight: 500;
-}
-
-.wiki-infobox__media {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px solid #a2a9b1;
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 38px;
-  letter-spacing: 0.08em;
-  background:
-    linear-gradient(145deg, #e4e8ee, #cfd6df),
-    radial-gradient(circle at 20% 24%, rgba(255, 255, 255, 0.64), transparent 35%);
-}
-
-.wiki-infobox__table {
-  margin: 0;
-  padding: 8px 10px 10px;
-}
-
-.wiki-infobox__table > div {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 6px;
-  padding: 5px 0;
-  font-size: 13px;
-}
-
-.wiki-infobox dt {
-  font-weight: 700;
-}
-
-.wiki-infobox dd {
-  margin: 0;
-}
-
-.wiki-infobox a {
-  color: #ba0000;
-}
-
-.log-page__main {
-  min-width: 0;
-}
-
-.log-page__block {
-  margin-top: 22px;
-}
-
-.log-page__block-title {
-  margin: 0 0 10px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #a2a9b1;
-  color: #000;
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0;
-}
-
-.lore-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-.lore-row {
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
-}
-
-.lore-row--reverse {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-}
-
-.lore-row--reverse .lore-row__photo-wrap {
-  grid-column: 2;
-}
-
-.lore-row--reverse .lore-row__text {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.lore-row__photo-wrap {
-  margin: 0;
-}
-
-.lore-row__photo {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-}
-
-.lore-row__text {
-  margin: 0;
-  font-family: 'ABCMonumentGrotesk', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1.6;
-}
-
-.log-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.log-month-group {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.log-month-header {
-  margin: 0;
-  padding-bottom: 2px;
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: #000;
-}
-
-.log-timeline__entry {
-  padding: 12px 12px 10px;
-  border: 1px solid #a2a9b1;
-  background: #f8f9fa;
-}
-
-.log-timeline__date {
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: #090909;
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-weight: 300;
-}
-
-.log-timeline__title {
-  margin: 0 0 8px;
-  color: #000;
-  font-size: 16px;
-  font-weight: 500;
-  font-family: 'ABCSemiMono', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
-}
-
-.log-timeline__list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 15px;
-  line-height: 1.55;
 }
 
 .project-detail {
@@ -2178,30 +1908,6 @@ body.menu-open .mobile-topbar {
     max-width: 336px;
   }
 
-  .wiki-page {
-    padding: 72px 24px 48px;
-  }
-
-  .log-page {
-    padding: 72px 24px 48px;
-  }
-
-  .wiki-page__toc {
-    width: 100%;
-  }
-
-  .wiki-page__section h2 {
-    font-size: 30px;
-  }
-
-  .wiki-infobox {
-    display: none;
-  }
-
-  .log-page__block-title {
-    font-size: 20px;
-  }
-
   .project-subsection-link {
     padding-left: 16px;
   }
@@ -2229,22 +1935,6 @@ body.menu-open .mobile-topbar {
 
   .project-detail__gallery-grid--mosaic .project-detail__gallery-item {
     margin-bottom: 12px;
-  }
-
-  .lore-row,
-  .lore-row--reverse {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .lore-row--reverse .lore-row__photo-wrap,
-  .lore-row--reverse .lore-row__text {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .lore-row__text {
-    font-size: 18px;
   }
 }
 
