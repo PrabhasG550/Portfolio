@@ -752,17 +752,6 @@ export const portfolioProjects: ProjectEntry[] = [
         ],
       },
       {
-        slug: 'acm-media-dev-sage',
-        title: 'ACM media/dev: SAGE',
-        navCategory: 'in-progress',
-        disciplines: ['media', 'technology'],
-        summary: 'Media and development work produced for ACM media/dev under the SAGE initiative.',
-        year: '2026',
-        tags: ['Web'],
-        artwork:
-          'linear-gradient(135deg, #d7d7d7 0%, #cecfd3 46%, #f5f5f5 100%), radial-gradient(circle at 70% 30%, rgba(255,255,255,0.74), transparent 35%), radial-gradient(circle at 22% 76%, rgba(23,30,45,0.14), transparent 30%)',
-      },
-      {
         slug: 'indigo-cntrl-c-cntrl-v-cntrl-p',
         title: 'Indigo Magazine: Cntrl + C, Cntrl + V, Cntrl + P',
         disciplines: ['art', 'technology', 'media'],
@@ -1282,8 +1271,8 @@ export const portfolioProjects: ProjectEntry[] = [
             heading: 'Concept',
             paragraphs: [
               'RainDancing revolves around translating strong emotions into compact, immersive painting experiences. The posted works are artifacts of that process rather than isolated images.',
-              'Each painting is paired with music as part of the piece itself, not as background. In some works, I use gravity painting by mixing water with paint to shape flow and texture.',
               'मेला - mela was shown in the UTD SP/N Gallery.',
+              'RainDancing work was shown in LURK at the Dallas Cheerleader Gallery from November 21, 2026 to December 19, 2026.',
             ],
             galleries: [
               {
